@@ -1,0 +1,16 @@
+.app-footer {
+	position: fixed;
+	left: 0;
+	bottom: 0;
+	width: 100%;
+	z-index: 1000000;
+	padding: 8px 0;
+	color: #fff;
+	text-align: center;
+	pointer-events: none;
+}
+
+.app-footer small {
+	color: #fff;
+	opacity: 1;
+}

@@ -1,0 +1,121 @@
+<section class="content" id="about">
+  <div class="block-content">
+    <h3 class="block-title">Perfil</h3>
+    <h3 class="subheading">¡Hola! soy {{ profile().name }} <strong>{{ profile().occupation
+        }}</strong></h3>
+    <p>{{ profile().description }}</p>
+    <div class="info-list row">
+      <div class="col-sm-6"><span>Nombre : </span> {{ profile().name }} {{ profile().lastname }}</div>
+      <!-- <div class="col-sm-6"><span>Fecha de Nacimiento : </span> {{  profile().birthday }}</div> -->
+      <div class="col-sm-6"><span>Dirección : </span> {{ profile().address }}</div>
+      <div class="col-sm-6"><span>Email : </span> {{ profile().email }}</div>
+      <div class="col-sm-6"><span>Telefono : </span> {{ profile().phone_number }}</div>
+      <div class="col-sm-6"><span>Interes : </span> {{ profile().interest }}</div>
+    </div>
+  </div>
+  <div class="block-content">
+    <h3 class="block-title">Profesional</h3>
+    @for (prof of arrProfessional(); track $index) {
+    <label class="progress-bar-label">{{ prof.name }}</label>
+    <div class="progress">
+      <div [style.width.%]=prof.value class="progress-bar" role="progressbar" attr.aria-valuenow="{{ prof.value }}"
+        aria-valuemin="0" aria-valuemax="100">
+        <span>{{ prof.value }}%</span>
+      </div>
+    </div>
+    }
+  </div>
+  <div class="block-content">
+    <h3 class="block-title">Experiencia</h3>
+    <div class="timeline experience">
+      <div class="row">
+        <div class="col-md-12">
+          <div class="exp-holder">
+            @for (xp of arrExperience(); track $index) {
+            <div class="exp">
+              <div class="hgroup">
+                <h4><span>{{ xp.company }}</span> - {{ xp.position }}</h4>
+                <h5> {{ xp.date }} </h5>
+              </div>
+              <p [innerHTML]="xp.description"></p>
+            </div>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="block-content">
+    <h3 class="block-title">Educación</h3>
+    <div class="timeline education">
+      <div class="row">
+        <div class="col-md-12">
+          <div class="exp-holder">
+            @for (edu of arrEducation(); track $index) {
+            <div class="exp">
+              <div class="hgroup">
+                <h4>{{ edu.title }}</h4>
+                <!-- <h4>{{ edu.title }} | <a href="{{ edu.Url }}" target="_blank"><span>Ver Certificado</span></a></h4> -->
+                <h5>{{ edu.date }}</h5>
+              </div>
+              <!-- <p>{{ edu.description }}</p> -->
+            </div>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="block-content">
+    <h3 class="block-title">Servicios</h3>
+    <div class="row">
+      @for (serv of arrServices(); track $index) {
+      <div class="col-md-4 col-sm-6 service">
+        <div class="service-icon">
+          <i [className]="serv.icon"></i>
+        </div>
+        <h4>{{ serv.name }}</h4>
+        <p>{{ serv.description }}</p>
+      </div>
+      }
+    </div>
+  </div>
+  <!--  <div class="block-content">
+        <h3 class="block-title">Awards</h3>
+        <div class="row">
+            <div class="col-md-3 col-sm-6 awards">
+                <img src="assets\images\awards\1.jpeg" alt="">
+            </div>
+            <div class="col-md-3 col-sm-6 awards">
+                <img src="assets\images\awards\2.jpeg" alt="">
+            </div>
+            <div class="col-md-3 col-sm-6 awards">
+                <img src="assets\images\awards\3.jpeg" alt="">
+            </div>
+            <div class="col-md-3 col-sm-6 awards">
+                <img src="assets\images\awards\4.jpeg" alt="">
+            </div>
+        </div>
+    </div> -->
+  <!-- <div class="block-content">
+        <h3 class="block-title">Testimonios</h3>
+        <div class="row">
+            <div id="liontestimonial" class="owl-carousel owl-theme">
+                <div *ngFor="let testix of cv.testimonio">
+                  <div class="item testimonials">
+                      <img src="assets\images\testimonials\1.jpeg" alt="">
+                      <blockquote>{{ testix.Descripcion }}
+                          <p class="quote"><span>{{ testix.Nombre }}</span> - {{ testix.Cargo }}</p>
+                      </blockquote>
+                  </div>
+              </div>
+
+            </div>
+        </div>
+    </div> -->
+  <div class="row text-center">
+    <div class="col-md-12 btn-email">
+      <a class="btn lowercase">{{ profile().email }}</a>
+    </div>
+  </div>
+</section>

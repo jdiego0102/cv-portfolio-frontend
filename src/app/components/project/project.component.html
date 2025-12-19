@@ -1,0 +1,38 @@
+<div class="project-container">
+  <section class="content">
+    <div class="block-content">
+      <h3 class="block-title">{{ project().name }}</h3>
+      <div class="row">
+        <div class="col-md-12">
+          <div class="filters">
+            <span>{{ project().description }}</span>
+            <br>
+            @if (project().images!.length === 0) {
+            <span>Por confidencialidad de la compañía, no se agregan mas imágenes.</span>
+            }
+            <span></span>
+          </div>
+          <div class="portfolio-container row isotope" id="portfolio-container">
+            @if (project().images!.length > 0) {
+            @for (item of project().images; track $index) {
+            <div class="col-md-4 col-sm-6 col-xs-12 portfolio-item artwork">
+              <a class="open-project" href="project-1.html">
+                <div class="portfolio-column">
+                  <img ngSrc="{{ baseurl + item.name! }}" width="1" height="1">
+                </div>
+              </a>
+            </div>
+            }
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row text-center">
+      <div class="col-md-12 btn-email">
+        <a class="btn lowercase">{{ profile().email }}</a>
+      </div>
+    </div>
+  </section>
+
+</div>
